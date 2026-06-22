@@ -87,6 +87,7 @@ namespace CyberBotWPF
             }
 
             // ── STEP 2: PREPROCESS SHORTCUT KEYWORDS ──
+            HandleNLP(input);
             string processed = PreprocessInput(input);
 
             string response = _engine.GetResponse(processed);
@@ -506,5 +507,65 @@ namespace CyberBotWPF
 
             DisplayQuestion();
         }
+
+        //NLP simulation code
+        private void HandleNLP(string input)
+        {
+            string text = input.ToLower();
+
+            if (text.Contains("task") ||
+                text.Contains("add task") ||
+                text.Contains("create task") ||
+                text.Contains("i need to remember") ||
+                text.Contains("remind me to"))
+            {
+                TaskTitleBox.Text = ExtractTask(text);
+                TaskDescriptionBox.Text = "Created via NLP command";
+
+                LogActivity("NLP detected task creation request");
+
+                MessageBox.Show("Task detected via NLP. Please confirm and click Add Task.");
+                return;
+            }
+
+            if (text.Contains("quiz") || text.Contains("start quiz"))
+            {
+                LogActivity("NLP triggered quiz tab");
+
+                QuizQuestionText.Text = "Starting Quiz...";
+                return;
+            }
+
+            if (text.Contains("show tasks") || text.Contains("my tasks"))
+            {
+                LogActivity("NLP requested task list");
+
+                MessageBox.Show("Check Tasks tab to view your tasks.");
+                return;
+            }
+
+            LogActivity("NLP could not match intent");
+        }
+
+    private string ExtractTask(string input)
+        {
+            string[] removeWords =
+            {
+        "add task",
+        "create task",
+        "i need to remember",
+        "remind me to",
+        "task"
+    };
+
+            foreach (string word in removeWords)
+            {
+                input = input.Replace(word, "");
+            }
+
+            return input.Trim();
+        }
+
+
     }
 }
