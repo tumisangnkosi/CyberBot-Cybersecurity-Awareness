@@ -142,30 +142,56 @@ BorderBrush="#FF4FD8"/>
             <!-- QUIZ TAB -->
             <TabItem Header="Quiz">
 
-                <StackPanel Margin="10">
+                <StackPanel Margin="15">
 
                     <TextBlock x:Name="QuizQuestionText"
-                               FontSize="16"
-                               Margin="5"/>
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="#FF4FD8"
+                   TextWrapping="Wrap"
+                   Margin="5"/>
 
                     <Button x:Name="OptionAButton"
-                            Margin="5"
-                            Click="OptionA_Click"/>
+                Margin="5"
+                Background="#FF4FD8"
+                Foreground="Black"
+                FontWeight="Bold"
+                Click="OptionA_Click"/>
 
                     <Button x:Name="OptionBButton"
-                            Margin="5"
-                            Click="OptionB_Click"/>
+                Margin="5"
+                Background="#FF4FD8"
+                Foreground="Black"
+                FontWeight="Bold"
+                Click="OptionB_Click"/>
 
                     <Button x:Name="OptionCButton"
-                            Margin="5"
-                            Click="OptionC_Click"/>
+                Margin="5"
+                Background="#FF4FD8"
+                Foreground="Black"
+                FontWeight="Bold"
+                Click="OptionC_Click"/>
 
                     <Button x:Name="OptionDButton"
-                            Margin="5"
-                            Click="OptionD_Click"/>
+                Margin="5"
+                Background="#FF4FD8"
+                Foreground="Black"
+                FontWeight="Bold"
+                Click="OptionD_Click"/>
 
                     <TextBlock x:Name="QuizFeedbackText"
-                               Margin="10"/>
+                   Margin="10"
+                   Foreground="White"
+                   TextWrapping="Wrap"/>
+
+                    <!-- NEW: Restart Button -->
+                    <Button Content="🔁 Restart Quiz"
+                Margin="10"
+                Background="#1A1A1A"
+                Foreground="#FF4FD8"
+                BorderBrush="#FF4FD8"
+                FontWeight="Bold"
+                Click="RestartQuiz_Click"/>
 
                 </StackPanel>
 

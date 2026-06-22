@@ -18,6 +18,10 @@ namespace CyberBotWPF
         private List<CyberTask> tasks = new();
         private List<ActivityLogEntry> activityLog = new();
 
+        private List<QuizQuestion> quizQuestions = new();
+        private int currentQuestionIndex = 0;
+        private int score = 0;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -35,6 +39,9 @@ namespace CyberBotWPF
             _ = AskUserName();
 
             DisplayMessage("CyberBot: Type 'topics' to begin exploring cybersecurity.");
+
+            LoadQuizQuestions();
+            DisplayQuestion();
         }
 
         // ─────────────────────────────────────────────
@@ -159,6 +166,7 @@ namespace CyberBotWPF
             return input;
         }
 
+        //tasks tab code
         private void LogActivity(string description)
         {
             activityLog.Add(new ActivityLogEntry
@@ -255,24 +263,248 @@ namespace CyberBotWPF
             LogActivity($"Task deleted: {title}");
         }
 
+        //quiz buttons
         private void OptionA_Click(object sender, RoutedEventArgs e)
         {
-
+            CheckAnswer(0);
         }
 
         private void OptionB_Click(object sender, RoutedEventArgs e)
         {
-
+            CheckAnswer(1);
         }
 
         private void OptionC_Click(object sender, RoutedEventArgs e)
         {
-
+            CheckAnswer(2);
         }
 
         private void OptionD_Click(object sender, RoutedEventArgs e)
         {
+            CheckAnswer(3);
+        }
 
+        //quiz tab code
+        private void LoadQuizQuestions()
+        {
+            quizQuestions = new List<QuizQuestion>
+
+    {
+        new QuizQuestion
+        {
+            Question = "What should you do if you receive an email asking for your password?",
+            Options = new[] {"Reply with your password", "Delete the email", "Report it as phishing", "Ignore it"},
+            CorrectAnswer = 2,
+            Explanation = "Reporting phishing emails helps prevent scams and protects other users."
+        },
+
+        new QuizQuestion
+        {
+            Question = "True or False: Using the same password for all accounts is safe.",
+            Options = new[] {"True", "False", "", ""},
+            CorrectAnswer = 1,
+            Explanation = "If one account is compromised, attackers can access all accounts using the same password."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What is Two-Factor Authentication (2FA)?",
+            Options = new[] {"A second password", "An extra verification step", "A firewall", "Antivirus software"},
+            CorrectAnswer = 1,
+            Explanation = "2FA adds an additional security layer beyond just a password."
+        },
+
+        new QuizQuestion
+        {
+            Question = "Which password is strongest?",
+            Options = new[] {"Password123", "John2005", "Qwerty123", "T!g3r#9Xp$L2"},
+            CorrectAnswer = 3,
+            Explanation = "Strong passwords use a combination of letters, numbers, and symbols."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What is phishing?",
+            Options = new[] {"A fishing hobby", "A cyberattack using fake messages", "A virus", "A firewall"},
+            CorrectAnswer = 1,
+            Explanation = "Phishing tricks users into revealing personal information."
+        },
+
+        new QuizQuestion
+        {
+            Question = "True or False: Public Wi-Fi is always secure.",
+            Options = new[] {"True", "False", "", ""},
+            CorrectAnswer = 1,
+            Explanation = "Public Wi-Fi can expose your information to attackers."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What should you do before clicking a link in an email?",
+            Options = new[] {"Click immediately", "Verify the sender", "Forward it", "Ignore all emails"},
+            CorrectAnswer = 1,
+            Explanation = "Always verify the sender and inspect links before clicking."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What is ransomware?",
+            Options = new[] {"A backup tool", "A type of malware", "A browser", "A VPN"},
+            CorrectAnswer = 1,
+            Explanation = "Ransomware locks or encrypts data until a ransom is paid."
+        },
+
+        new QuizQuestion
+        {
+            Question = "Which is a sign of a phishing website?",
+            Options = new[] {"HTTPS", "Misspelled URLs", "Company logo", "Fast loading speed"},
+            CorrectAnswer = 1,
+            Explanation = "Many phishing websites use URLs that closely resemble legitimate websites."
+        },
+
+        new QuizQuestion
+        {
+            Question = "True or False: Software updates improve security.",
+            Options = new[] {"True", "False", "", ""},
+            CorrectAnswer = 0,
+            Explanation = "Updates often fix vulnerabilities discovered by developers."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What is malware?",
+            Options = new[] {"Security software", "A cybercriminal", "Malicious software", "Cloud storage"},
+            CorrectAnswer = 2,
+            Explanation = "Malware is software designed to harm devices or steal information."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What should you do if a website asks for unnecessary personal information?",
+            Options = new[] {"Provide everything", "Share fake information", "Be cautious and verify legitimacy", "Ignore security concerns"},
+            CorrectAnswer = 2,
+            Explanation = "Only provide personal information when necessary and on trusted websites."
+        },
+
+        new QuizQuestion
+        {
+            Question = "Which of the following is safest?",
+            Options = new[] {"Sharing passwords", "Using 2FA", "Writing passwords publicly", "Using one password everywhere"},
+            CorrectAnswer = 1,
+            Explanation = "2FA significantly reduces the risk of unauthorized access."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What is social engineering?",
+            Options = new[] {"Building websites", "Manipulating people to reveal information", "Programming", "Installing antivirus"},
+            CorrectAnswer = 1,
+            Explanation = "Social engineering targets human behaviour rather than technology."
+        },
+
+        new QuizQuestion
+        {
+            Question = "What should you do after finishing a cybersecurity quiz?",
+            Options = new[] {"Forget everything", "Apply what you've learned", "Share passwords", "Disable security features"},
+            CorrectAnswer = 1,
+            Explanation = "Cybersecurity knowledge is most valuable when applied in real situations."
+        }
+
+    };
+            LogActivity("Quiz initialized");
+
+        }
+        private void DisplayQuestion()
+        {
+            if (currentQuestionIndex == 0)
+            {
+                LogActivity("Quiz started");
+            }
+
+
+            if (currentQuestionIndex >= quizQuestions.Count)
+            {
+                ShowFinalScore();
+                return;
+            }
+
+            QuizQuestion q = quizQuestions[currentQuestionIndex];
+
+            QuizQuestionText.Text = q.Question;
+
+            OptionAButton.Content = q.Options[0];
+            OptionBButton.Content = q.Options[1];
+            OptionCButton.Content = q.Options[2];
+            OptionDButton.Content = q.Options[3];
+        }
+
+        private void CheckAnswer(int selectedAnswer)
+        {
+            QuizQuestion q = quizQuestions[currentQuestionIndex];
+
+            if (selectedAnswer == q.CorrectAnswer)
+            {
+                score++;
+
+                QuizFeedbackText.Text =
+                    $"✅ Correct!\n\n{q.Explanation}";
+            }
+            else
+            {
+                QuizFeedbackText.Text =
+                    $"❌ Incorrect.\n\n{q.Explanation}";
+            }
+
+            currentQuestionIndex++;
+
+            Task.Delay(2500).ContinueWith(_ =>
+            {
+                Dispatcher.Invoke(DisplayQuestion);
+            });
+        }
+
+        private void ShowFinalScore()
+        {
+            QuizFeedbackText.Text = "Quiz completed! Loading results...";
+            string message;
+
+            if (score >= 13)
+                message = "🏆 Excellent! You're a cybersecurity expert!";
+            else if (score >= 9)
+                message = "👍 Great job! You have strong cybersecurity awareness.";
+            else if (score >= 5)
+                message = "📚 Good effort. Keep improving your cybersecurity knowledge.";
+            else
+                message = "⚠️ Consider learning more cybersecurity basics to stay safe online.";
+
+            QuizQuestionText.Text =
+                $"Quiz Complete!\n\nScore: {score}/{quizQuestions.Count}";
+
+            QuizFeedbackText.Text = message;
+
+            OptionAButton.IsEnabled = false;
+            OptionBButton.IsEnabled = false;
+            OptionCButton.IsEnabled = false;
+            OptionDButton.IsEnabled = false;
+
+            LogActivity($"Quiz completed with score {score}/{quizQuestions.Count}");
+        }
+
+        private void RestartQuiz_Click(object sender, RoutedEventArgs e)
+        {
+            currentQuestionIndex = 0;
+            score = 0;
+
+            QuizFeedbackText.Text = "";
+
+            OptionAButton.IsEnabled = true;
+            OptionBButton.IsEnabled = true;
+            OptionCButton.IsEnabled = true;
+            OptionDButton.IsEnabled = true;
+
+            LogActivity("Quiz restarted");
+
+            DisplayQuestion();
         }
     }
 }
