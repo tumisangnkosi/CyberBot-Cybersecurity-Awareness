@@ -10,53 +10,176 @@
 
     <Grid Margin="10">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <TabControl Background="#121212"
+                    Foreground="#FF4FD8">
 
-        <!-- ASCII LOGO -->
-        <TextBlock x:Name="LogoBlock"
-                   Grid.Row="0"
-                   FontFamily="Consolas"
-                   Foreground="#FF4DB6FF"
-                   FontSize="12"
-                   TextWrapping="Wrap"
-                   HorizontalAlignment="Center"
-                   TextAlignment="Center"/>
+            <!-- CHATBOT TAB -->
+            <TabItem Header="Chatbot">
 
-        <!-- CHAT DISPLAY -->
-        <TextBox x:Name="ChatbotDisplay"
-                 Grid.Row="0"
-                 IsReadOnly="True"
-                 Background="#121212"
-                 Foreground="#FF4FD8"
-                 BorderBrush="#FF4FD8"
-                 FontFamily="Consolas"
-                 FontSize="13"
-                 TextWrapping="Wrap"
-                 VerticalScrollBarVisibility="Auto"
-                 Margin="5"/>
+                <Grid Margin="5">
 
-        <!-- INPUT -->
-        <TextBox x:Name="UserInput"
-                 Grid.Row="1"
-                 Height="38"
-                 Margin="5"
-                 Background="#1A1A1A"
-                 Foreground="White"
-                 BorderBrush="#FF4FD8"
-                 FontSize="13"/>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-        <!-- SEND BUTTON -->
-        <Button Content="Send"
-                Grid.Row="2"
-                Height="42"
-                Margin="5"
-                Background="#FF4FD8"
-                Foreground="Black"
-                FontWeight="Bold"
-                Click="Send_Click"/>
+                    <TextBox x:Name="ChatbotDisplay"
+                             Grid.Row="0"
+                             IsReadOnly="True"
+                             Background="#121212"
+                             Foreground="#FF4FD8"
+                             BorderBrush="#FF4FD8"
+                             FontFamily="Consolas"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <TextBox x:Name="UserInput"
+                             Grid.Row="1"
+                             Height="35"
+                             Margin="5"
+                             Background="#1A1A1A"
+                             Foreground="White"
+                             BorderBrush="#FF4FD8"/>
+
+                    <Button Content="Send"
+                            Grid.Row="2"
+                            Height="35"
+                            Margin="5"
+                            Background="#FF4FD8"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            Click="Send_Click"/>
+
+                </Grid>
+
+            </TabItem>
+
+            <!-- TASK TAB -->
+            <TabItem Header="Tasks">
+
+                <Grid Margin="10">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="5">
+                        <TextBlock Text="Task Title"
+               Foreground="#FF4FD8"
+               FontWeight="Bold"
+               Margin="0,0,0,5"/>
+
+                        <TextBox x:Name="TaskTitleBox"
+             Background="#1A1A1A"
+             Foreground="White"
+             BorderBrush="#FF4FD8"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Margin="5">
+                        <TextBlock Text="Task Description"
+               Foreground="#FF4FD8"
+               FontWeight="Bold"
+               Margin="0,0,0,5"/>
+
+                        <TextBox x:Name="TaskDescriptionBox"
+             Background="#1A1A1A"
+             Foreground="White"
+             BorderBrush="#FF4FD8"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Margin="5">
+                        <TextBlock Text="Reminder Date (Optional)"
+               Foreground="#FF4FD8"
+               FontWeight="Bold"
+               Margin="0,0,0,5"/>
+
+                        <DatePicker x:Name="ReminderDatePicker"
+            Background="#1A1A1A"
+            Foreground="#1A1A1A"
+            BorderBrush="#FF4FD8"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3">
+
+                        <Button Content="➕ Add Task"
+        Margin="5"
+        Background="#FF4FD8"
+        Foreground="Black"
+        FontWeight="Bold"
+        Click="AddTask_Click"/>
+
+                        <ListBox x:Name="TaskListBox"
+Margin="5"
+Height="200"
+Background="#121212"
+Foreground="#FF4FD8"
+BorderBrush="#FF4FD8"/>
+
+                        <Button Content="✔ Mark Complete"
+        Margin="5"
+        Background="#FF4FD8"
+        Foreground="Black"
+        FontWeight="Bold"
+        Click="CompleteTask_Click"/>
+
+                        <Button Content="🗑 Delete Task"
+        Margin="5"
+        Background="#FF4FD8"
+        Foreground="Black"
+        FontWeight="Bold"
+        Click="DeleteTask_Click"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </TabItem>
+
+            <!-- QUIZ TAB -->
+            <TabItem Header="Quiz">
+
+                <StackPanel Margin="10">
+
+                    <TextBlock x:Name="QuizQuestionText"
+                               FontSize="16"
+                               Margin="5"/>
+
+                    <Button x:Name="OptionAButton"
+                            Margin="5"
+                            Click="OptionA_Click"/>
+
+                    <Button x:Name="OptionBButton"
+                            Margin="5"
+                            Click="OptionB_Click"/>
+
+                    <Button x:Name="OptionCButton"
+                            Margin="5"
+                            Click="OptionC_Click"/>
+
+                    <Button x:Name="OptionDButton"
+                            Margin="5"
+                            Click="OptionD_Click"/>
+
+                    <TextBlock x:Name="QuizFeedbackText"
+                               Margin="10"/>
+
+                </StackPanel>
+
+            </TabItem>
+
+            <!-- ACTIVITY TAB -->
+            <TabItem Header="Activity Log">
+
+                <ListBox x:Name="ActivityLogListBox"/>
+
+            </TabItem>
+
+        </TabControl>
+
     </Grid>
+
 </Window>

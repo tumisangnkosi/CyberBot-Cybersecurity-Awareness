@@ -3,6 +3,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using CyberBotWPF.Engine;
+using CyberBotWPF.Models;
+using System.Collections.Generic;
 
 namespace CyberBotWPF
 {
@@ -12,6 +14,9 @@ namespace CyberBotWPF
         private MemoryStore _memory = new();
 
         private bool _nameSet = false;
+
+        private List<CyberTask> tasks = new();
+        private List<ActivityLogEntry> activityLog = new();
 
         public MainWindow()
         {
@@ -152,6 +157,122 @@ namespace CyberBotWPF
             if (lower == "wifi safety") return "public wifi";
 
             return input;
+        }
+
+        private void LogActivity(string description)
+        {
+            activityLog.Add(new ActivityLogEntry
+            {
+                Timestamp = DateTime.Now,
+                Description = description
+            });
+
+            RefreshActivityLog();
+        }
+
+        private void RefreshActivityLog()
+        {
+            ActivityLogListBox.Items.Clear();
+
+            int start = Math.Max(0, activityLog.Count - 10);
+
+            for (int i = start; i < activityLog.Count; i++)
+            {
+                ActivityLogListBox.Items.Add(activityLog[i]);
+            }
+        }
+
+        private void AddTask_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TaskTitleBox.Text))
+            {
+                MessageBox.Show("Please enter a task title.");
+                return;
+            }
+
+            CyberTask task = new CyberTask
+            {
+                Title = TaskTitleBox.Text,
+                Description = TaskDescriptionBox.Text,
+                ReminderDate = ReminderDatePicker.SelectedDate,
+                IsCompleted = false
+            };
+
+            tasks.Add(task);
+
+            RefreshTaskList();
+
+            LogActivity($"Task added: {task.Title}");
+
+            TaskTitleBox.Clear();
+            TaskDescriptionBox.Clear();
+            ReminderDatePicker.SelectedDate = null;
+        }
+
+        private void RefreshTaskList()
+        {
+            TaskListBox.Items.Clear();
+
+            foreach (CyberTask task in tasks)
+            {
+                string status = task.IsCompleted
+                    ? "✓ Completed"
+                    : "Pending";
+
+                TaskListBox.Items.Add(
+                    $"{task.Title} | {status}"
+                );
+            }
+        }
+
+        private void CompleteTask_Click(object sender, RoutedEventArgs e)
+        {
+            int index = TaskListBox.SelectedIndex;
+
+            if (index < 0)
+                return;
+
+            tasks[index].IsCompleted = true;
+
+            RefreshTaskList();
+
+            LogActivity($"Task completed: {tasks[index].Title}");
+        }
+
+        private void DeleteTask_Click(object sender, RoutedEventArgs e)
+        {
+            int index = TaskListBox.SelectedIndex;
+
+            if (index < 0)
+                return;
+
+            string title = tasks[index].Title;
+
+            tasks.RemoveAt(index);
+
+            RefreshTaskList();
+
+            LogActivity($"Task deleted: {title}");
+        }
+
+        private void OptionA_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void OptionB_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void OptionC_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void OptionD_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
