@@ -197,10 +197,78 @@ BorderBrush="#FF4FD8"/>
 
             </TabItem>
 
-            <!-- ACTIVITY TAB -->
+            <!-- ACTIVITY LOG TAB -->
             <TabItem Header="Activity Log">
 
-                <ListBox x:Name="ActivityLogListBox"/>
+                <Grid Margin="10" Background="#121212">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBlock Text="📋 Activity Log"
+                                   Foreground="#FF4FD8"
+                                   FontWeight="Bold"
+                                   FontSize="18"
+                                   FontFamily="Consolas"
+                                   Margin="5,5,5,2"/>
+                        <TextBlock Text="Showing your last 10 actions"
+                                   Foreground="#888888"
+                                   FontSize="11"
+                                   FontFamily="Consolas"
+                                   Margin="5,0,5,5"/>
+                        <Rectangle Height="1"
+                                   Fill="#FF4FD8"
+                                   Margin="5,0,5,5"/>
+                    </StackPanel>
+
+                    <!-- Log List -->
+                    <ListBox x:Name="ActivityLogListBox"
+                             Grid.Row="1"
+                             Margin="5"
+                             Background="#121212"
+                             Foreground="#FF4FD8"
+                             BorderBrush="#FF4FD8"
+                             BorderThickness="1"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="#121212"/>
+                                <Setter Property="Foreground" Value="#FF4FD8"/>
+                                <Setter Property="Padding" Value="8,5"/>
+                                <Setter Property="BorderBrush" Value="#2A2A2A"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#2A002A"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#1A001A"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+
+                    <!-- Footer: entry count -->
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                Margin="5,5,5,0">
+                        <TextBlock Text="💡 Tip: Type 'show activity log' in the chatbot to view this log in chat."
+                                   Foreground="#555555"
+                                   FontFamily="Consolas"
+                                   FontSize="10"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                </Grid>
 
             </TabItem>
 
