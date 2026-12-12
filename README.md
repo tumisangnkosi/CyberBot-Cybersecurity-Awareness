@@ -1,7 +1,7 @@
 # 🛡 CyberBot — Cybersecurity Awareness Chatbot
 
 ## 👨‍💻 Author
-Mmasebotsana Nkosi|ST10452632|Group 2|Programming 2B (PROG6221) POE Final
+Mmasebotsana Nkosi|Programming 2B (PROG6221) POE Final
 
 A WPF-based Cybersecurity Awareness Chatbot built in C# (.NET 8) as part of a Programming 2B Portfolio of Evidence (POE). 
 CyberBot educates users on cybersecurity topics, manages tasks, runs a quiz, and simulates Natural Language Processing (NLP).
